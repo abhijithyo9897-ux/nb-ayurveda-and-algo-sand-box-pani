@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from api import ayurveda, algorithms
+from api import ayurveda, algorithms, theme
 
 app = FastAPI(
     title="Bharat Next Big Thing Project API",
@@ -19,6 +19,7 @@ app.add_middleware(
 
 app.include_router(ayurveda.router, prefix="/api/ayurveda", tags=["Ayurveda"])
 app.include_router(algorithms.router, prefix="/api/algorithms", tags=["Algorithms"])
+app.include_router(theme.router, prefix="/api/theme", tags=["Theme"])
 
 @app.get("/")
 def read_root():
