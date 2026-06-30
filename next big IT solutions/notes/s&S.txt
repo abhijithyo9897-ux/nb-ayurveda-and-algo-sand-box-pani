@@ -1,0 +1,47 @@
+For You: You can close your laptop. When you come back, just remember your "Good Morning" routine:
+
+Open Docker Desktop.
+
+docker-compose up -d
+
+cd backend && ./mvnw spring-boot:run
+
+cd frontend && ng serve
+
+Would you like me to close this session, or do you have any final questions about the setup?
+Here is your Final Shutdown Checklist. Follow these 4 steps in order to safely turn off your project before you shut down Windows.
+
+STEP 1: Stop the Code Terminals
+If you have any terminals running ng serve (Frontend) or spring-boot (Backend):
+
+Click inside the terminal window.
+
+Press Ctrl + C on your keyboard.
+
+If asked "Terminate batch job (Y/N)?", type Y and Enter.
+
+Repeat this for every open terminal tab until they all show a regular command prompt (like user@...$).
+
+STEP 2: Stop the Docker Containers
+This turns off the Database and Inngest.
+
+In your VS Code terminal (or any terminal), run:
+
+Bash
+
+docker-compose stop
+Wait until you see "Stopped" next to clop_db, clop_inngest, and clop_mail.
+
+STEP 3: Quit Docker Desktop
+This frees up your RAM.
+
+Go to the System Tray (bottom-right corner of Windows, near the clock).
+
+Right-click the Whale Icon (Docker).
+
+Select Quit Docker Desktop.
+
+STEP 4: Close VS Code
+Close the VS Code window.
+
+You can now safely shut down Windows.

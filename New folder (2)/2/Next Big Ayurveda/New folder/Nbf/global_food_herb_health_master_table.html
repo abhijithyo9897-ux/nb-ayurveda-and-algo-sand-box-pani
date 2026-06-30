@@ -1,0 +1,292 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans)}
+h2.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+.wrap{padding:1.5rem 0}
+.header-bar{margin-bottom:1.5rem}
+.header-bar h1{font-size:20px;font-weight:500;color:var(--color-text-primary);margin-bottom:4px}
+.header-bar p{font-size:13px;color:var(--color-text-secondary)}
+.filter-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:1.25rem}
+.filter-btn{font-size:12px;padding:5px 14px;border-radius:20px;border:0.5px solid var(--color-border-secondary);background:var(--color-background-primary);color:var(--color-text-secondary);cursor:pointer;transition:all 0.15s}
+.filter-btn.active{background:var(--color-background-info);color:var(--color-text-info);border-color:var(--color-border-info);font-weight:500}
+.search-box{width:100%;padding:8px 12px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);background:var(--color-background-primary);color:var(--color-text-primary);font-size:13px;margin-bottom:1.25rem}
+.section-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);margin-bottom:1rem;overflow:hidden}
+.section-header{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:0.5px solid var(--color-border-tertiary);background:var(--color-background-secondary)}
+.section-icon{font-size:18px;color:var(--color-text-info)}
+.section-title{font-size:14px;font-weight:500;color:var(--color-text-primary)}
+.section-count{font-size:11px;color:var(--color-text-tertiary);margin-left:auto;background:var(--color-background-tertiary);padding:2px 8px;border-radius:10px}
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+th{font-size:11px;font-weight:500;color:var(--color-text-secondary);text-align:left;padding:8px 12px;border-bottom:0.5px solid var(--color-border-tertiary);background:var(--color-background-secondary);text-transform:uppercase;letter-spacing:0.04em}
+td{font-size:12px;color:var(--color-text-primary);padding:9px 12px;border-bottom:0.5px solid var(--color-border-tertiary);vertical-align:top;line-height:1.5}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:var(--color-background-secondary)}
+.tag{display:inline-block;font-size:10px;padding:2px 7px;border-radius:10px;margin:1px 2px 1px 0;font-weight:500}
+.tag-green{background:#EAF3DE;color:#3B6D11}
+.tag-blue{background:#E6F1FB;color:#185FA5}
+.tag-amber{background:#FAEEDA;color:#854F0B}
+.tag-teal{background:#E1F5EE;color:#0F6E56}
+.tag-coral{background:#FAECE7;color:#993C1D}
+.tag-purple{background:#EEEDFE;color:#3C3489}
+.tag-pink{background:#FBEAF0;color:#99355a}
+.verdict-box{background:var(--color-background-secondary);border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-lg);padding:1.25rem 1.5rem;margin-top:1.5rem}
+.verdict-box h2{font-size:16px;font-weight:500;color:var(--color-text-primary);margin-bottom:1rem;display:flex;align-items:center;gap:8px}
+.verdict-item{display:flex;gap:10px;margin-bottom:10px;align-items:flex-start}
+.verdict-dot{width:8px;height:8px;border-radius:50%;margin-top:5px;flex-shrink:0}
+.verdict-text{font-size:13px;color:var(--color-text-primary);line-height:1.6}
+.verdict-text span{font-weight:500}
+.no-results{text-align:center;padding:2rem;color:var(--color-text-secondary);font-size:13px}
+.col-item{width:22%}
+.col-cat{width:14%}
+.col-benefit{width:30%}
+.col-combo{width:22%}
+.col-note{width:12%}
+@media(max-width:600px){
+  .col-combo,.col-note{display:none}
+  .col-item{width:30%}
+  .col-benefit{width:38%}
+  .col-cat{width:22%}
+}
+</style>
+
+<h2 class="sr-only">Global food, herb, and health master reference table with filters and final verdict</h2>
+<div class="wrap">
+  <div class="header-bar">
+    <h1>Global food, herb & health master table</h1>
+    <p>Complete reference from the full conversation — filter by category or search by name</p>
+  </div>
+
+  <input class="search-box" type="text" placeholder="Search any item, benefit, or combination..." id="searchInput" oninput="filterAll()">
+
+  <div class="filter-row" id="filterRow">
+    <button class="filter-btn active" onclick="setFilter('all',this)">All</button>
+    <button class="filter-btn" onclick="setFilter('grain',this)">Grains & Carbs</button>
+    <button class="filter-btn" onclick="setFilter('fermented',this)">Fermented</button>
+    <button class="filter-btn" onclick="setFilter('protein',this)">Proteins</button>
+    <button class="filter-btn" onclick="setFilter('vegetable',this)">Vegetables</button>
+    <button class="filter-btn" onclick="setFilter('fat',this)">Fats & Dairy</button>
+    <button class="filter-btn" onclick="setFilter('fruit',this)">Fruits</button>
+    <button class="filter-btn" onclick="setFilter('herb',this)">Herbs & Roots</button>
+    <button class="filter-btn" onclick="setFilter('spice',this)">Spices</button>
+    <button class="filter-btn" onclick="setFilter('combo',this)">Combinations</button>
+    <button class="filter-btn" onclick="setFilter('broth',this)">Broths & Soups</button>
+    <button class="filter-btn" onclick="setFilter('hormone',this)">Hormone Support</button>
+  </div>
+
+  <div id="tableContainer"></div>
+
+  <div class="verdict-box" id="verdictBox">
+    <h2><i class="ti ti-bulb" aria-hidden="true" style="font-size:18px;color:var(--color-text-info)"></i> Final verdict — what this whole system tells us</h2>
+    <div class="verdict-item">
+      <div class="verdict-dot" style="background:#1D9E75"></div>
+      <div class="verdict-text"><span>Foundation first, supplements second.</span> Every strong traditional diet — Indian, Japanese, Mediterranean, African — follows the same core formula: grain base + protein (dal/egg) + vegetables (2 types) + healthy fat + fermented side. This is not coincidence; it is the most tested human diet structure in history.</div>
+    </div>
+    <div class="verdict-item">
+      <div class="verdict-dot" style="background:#185FA5"></div>
+      <div class="verdict-text"><span>Hormone health is a diet-wide outcome, not a single food.</span> Progesterone, estrogen, and testosterone are all synthesised from cholesterol. Zinc (pumpkin seeds, shellfish), Vitamin B6 (banana, chickpea), Vitamin C (amla, citrus), and healthy fats (ghee, avocado, walnut) collectively support the full hormonal production cycle — corpus luteum function, ovulation, and pituitary regulation.</div>
+    </div>
+    <div class="verdict-item">
+      <div class="verdict-dot" style="background:#854F0B"></div>
+      <div class="verdict-text"><span>Combinations outperform individual items.</span> Black pepper + turmeric increases curcumin absorption by up to 2000×. Ashwagandha + milk is more effective for strength than ashwagandha alone. Tulsi + ginger + turmeric is a complete immune stack. The synergy between compounds matters more than maximising any single one.</div>
+    </div>
+    <div class="verdict-item">
+      <div class="verdict-dot" style="background:#534AB7"></div>
+      <div class="verdict-text"><span>Fermentation is the world's oldest bioavailability hack.</span> Idli, dosa, yogurt, kimchi, tempeh, and sourdough pre-digest nutrients, produce B vitamins, and seed gut microbiome — making every other food in the meal more absorbable. A small daily fermented serving is one of the highest-leverage habits in this entire system.</div>
+    </div>
+    <div class="verdict-item">
+      <div class="verdict-dot" style="background:#D85A30"></div>
+      <div class="verdict-text"><span>Natural ≠ always safe at all quantities.</span> Neem daily long-term causes liver stress. Excess turmeric causes acidity. Ashwagandha in excess disrupts hormones. Even the best herbs in this list have an upper dose beyond which they harm more than help. The principle is: consistent small quantity over time, not large quantity for fast results.</div>
+    </div>
+    <div class="verdict-item">
+      <div class="verdict-dot" style="background:#3B6D11"></div>
+      <div class="verdict-text"><span>The ideal daily plate formula.</span> Grain (rice/roti) → Protein (dal/egg/paneer) → Vegetables (2 types, rotating) → Fat (ghee/olive oil) → Fermented side (curd/idli) → 1 fruit serving. This single formula, varied with spices and seasonal produce, covers all 8 nutritional pillars documented across this entire conversation.</div>
+    </div>
+  </div>
+</div>
+
+<script>
+const data = [
+  {cat:"grain",item:"Rice",benefit:"Primary energy, satiety, easy digestion",combo:"With dal for complete amino acid profile",note:"Universal staple"},
+  {cat:"grain",item:"Roti / Chapati",benefit:"Complex carbs, fibre, B vitamins",combo:"With ghee for fat-soluble vitamin absorption",note:"Daily base"},
+  {cat:"grain",item:"Quinoa",benefit:"Complete protein + carb, iron, magnesium",combo:"With roasted vegetables",note:"South American"},
+  {cat:"grain",item:"Millet (Bajra/Jowar)",benefit:"Gluten-free, high iron, cooling",combo:"With curd for gut health",note:"Africa, India"},
+  {cat:"grain",item:"Pasta",benefit:"Energy, B vitamins",combo:"With olive oil and vegetables",note:"European base"},
+  {cat:"grain",item:"Oats",benefit:"Beta-glucan for cholesterol, satiety",combo:"With banana and honey",note:"One-pot staple"},
+  {cat:"grain",item:"Tortilla",benefit:"Energy, magnesium",combo:"With beans and avocado",note:"Latin America"},
+  {cat:"grain",item:"Bread (sourdough)",benefit:"Gut health, B vitamins, energy",combo:"With olive oil",note:"Fermented option"},
+
+  {cat:"fermented",item:"Idli",benefit:"Probiotic, gut microbiome, easy digestion, B12",combo:"With sambar (dal) and coconut chutney",note:"Complete meal"},
+  {cat:"fermented",item:"Dosa",benefit:"Fermented nutrients, B vitamins, gut health",combo:"With sambar for protein pairing",note:"South Indian"},
+  {cat:"fermented",item:"Yogurt / Curd",benefit:"Probiotics, calcium, immune support, B12",combo:"With turmeric for anti-inflammatory effect",note:"Daily essential"},
+  {cat:"fermented",item:"Kimchi",benefit:"Gut microbiome, Vitamin C, lactic acid bacteria",combo:"With rice",note:"Korean staple"},
+  {cat:"fermented",item:"Tempeh",benefit:"Complete plant protein, fermented gut support",combo:"With stir-fry vegetables",note:"Indonesian"},
+  {cat:"fermented",item:"Sauerkraut",benefit:"Probiotics, Vitamin C, gut lining repair",combo:"With rye bread",note:"European"},
+  {cat:"fermented",item:"Miso",benefit:"Gut health, umami minerals, probiotic enzymes",combo:"In soup with tofu and seaweed",note:"Japanese base"},
+  {cat:"fermented",item:"Kefir",benefit:"Strong probiotic, calcium, immunity",combo:"With fruit smoothie",note:"Fermented milk"},
+
+  {cat:"protein",item:"Eggs",benefit:"Complete protein, choline, Vitamin D, B12",combo:"With spinach for iron + protein",note:"Universal"},
+  {cat:"protein",item:"Dal (Lentils)",benefit:"Plant protein, iron, folate, fibre",combo:"With rice for complete amino acids",note:"India staple"},
+  {cat:"protein",item:"Paneer",benefit:"Calcium, protein, fat for hormones",combo:"With spinach (palak paneer) for iron + protein",note:"Indian"},
+  {cat:"protein",item:"Tofu",benefit:"Complete plant protein, isoflavones, calcium",combo:"With stir-fry and sesame",note:"Asian"},
+  {cat:"protein",item:"Chicken",benefit:"Lean protein, B12, zinc",combo:"With vegetables in soup or broth",note:"Global"},
+  {cat:"protein",item:"Fish",benefit:"Omega-3, protein, iodine, Vitamin D",combo:"With lemon and herbs",note:"Mediterranean"},
+  {cat:"protein",item:"Chickpeas",benefit:"Plant protein, Vitamin B6, iron, fibre",combo:"With lemon and olive oil (hummus)",note:"Hormone support"},
+  {cat:"protein",item:"Pumpkin seeds",benefit:"Zinc (ovulation support), magnesium, protein",combo:"With yogurt or salad",note:"Hormone top-up"},
+  {cat:"protein",item:"Shellfish",benefit:"Highest zinc source, B12, selenium",combo:"With lemon and garlic",note:"Fertility zinc"},
+
+  {cat:"vegetable",item:"Spinach",benefit:"Iron, folate, B6, magnesium, Vitamin K",combo:"With lemon for iron absorption",note:"Leafy"},
+  {cat:"vegetable",item:"Broccoli",benefit:"Vitamin C (progesterone support), DIM, folate",combo:"With olive oil and garlic",note:"Cruciferous"},
+  {cat:"vegetable",item:"Carrot",benefit:"Beta-carotene, Vitamin A, antioxidants",combo:"With ghee for fat-soluble absorption",note:"Root"},
+  {cat:"vegetable",item:"Bottle gourd (Lauki)",benefit:"Cooling, low calorie, hydrating, heart",combo:"With dal",note:"Indian cooling"},
+  {cat:"vegetable",item:"Tomato",benefit:"Lycopene, Vitamin C, antioxidants",combo:"With olive oil for lycopene absorption",note:"Antioxidant"},
+  {cat:"vegetable",item:"Sweet potato",benefit:"Beta-carotene, Vitamin B6, energy",combo:"With cinnamon",note:"Root staple"},
+  {cat:"vegetable",item:"Avocado",benefit:"Healthy fats, magnesium, B6, potassium",combo:"With eggs or salad",note:"Hormone fats"},
+  {cat:"vegetable",item:"Onion",benefit:"Quercetin, anti-inflammatory, blood sugar",combo:"With garlic for synergistic effect",note:"Daily base"},
+
+  {cat:"fat",item:"Ghee",benefit:"Fat-soluble vitamin carrier, butyrate, brain fuel",combo:"With roti or rice — makes nutrients bioavailable",note:"Daily essential"},
+  {cat:"fat",item:"Butter",benefit:"Fat-soluble vitamins A/D/K, saturated fats",combo:"With bread or oats",note:"Moderate use"},
+  {cat:"fat",item:"Milk",benefit:"Calcium, protein, B12, Vitamin D",combo:"With ashwagandha or turmeric",note:"Foundation dairy"},
+  {cat:"fat",item:"Coconut oil",benefit:"MCTs for brain energy, antifungal",combo:"With cooking vegetables",note:"Tropical base"},
+  {cat:"fat",item:"Olive oil",benefit:"Oleocanthal, monounsaturated fat, heart health",combo:"With tomatoes, salads",note:"Mediterranean"},
+  {cat:"fat",item:"Walnuts",benefit:"Omega-3, magnesium, polyphenols",combo:"With dark chocolate + banana",note:"Brain + hormone"},
+  {cat:"fat",item:"Dark chocolate (70%+)",benefit:"Magnesium, flavonoids, mood, pituitary support",combo:"With walnuts and banana",note:"Pituitary support"},
+  {cat:"fat",item:"Almonds",benefit:"Vitamin E, calcium, healthy fats, brain",combo:"With Brahmi and honey (brain stack)",note:"Brain fat"},
+
+  {cat:"fruit",item:"Banana",benefit:"Potassium, B6 (hormone regulation), quick energy",combo:"With walnut + dark chocolate",note:"B6 source"},
+  {cat:"fruit",item:"Amla (Indian Gooseberry)",benefit:"Highest natural Vitamin C, immunity, hair",combo:"With honey, or in chyawanprash",note:"Vit C powerhouse"},
+  {cat:"fruit",item:"Pomegranate",benefit:"Blood purification, antioxidants, iron",combo:"With beet juice",note:"Blood health"},
+  {cat:"fruit",item:"Papaya",benefit:"Papain enzyme, digestion, Vitamin C",combo:"With lemon on empty stomach",note:"Digestive"},
+  {cat:"fruit",item:"Citrus (lemon/orange)",benefit:"Vitamin C (progesterone stimulation), iron absorption",combo:"With spinach to boost iron absorption",note:"Hormone + iron"},
+  {cat:"fruit",item:"Apple",benefit:"Pectin (gut health), quercetin, antioxidants",combo:"With almond butter",note:"Gut fibre"},
+  {cat:"fruit",item:"Dates",benefit:"Iron, potassium, natural sugar, energy",combo:"With milk and ashwagandha",note:"Strength stack"},
+  {cat:"fruit",item:"Mango",benefit:"Vitamins A, C, B6; natural energy",combo:"With yogurt",note:"Seasonal"},
+
+  {cat:"herb",item:"Tulsi (Holy Basil)",benefit:"Antiviral, immunity, adaptogen, stress relief",combo:"Tulsi + Ginger + Turmeric + Black pepper (immunity stack)",note:"Immunomodulator"},
+  {cat:"herb",item:"Neem",benefit:"Antibacterial, blood purifier, antifungal, detox",combo:"Neem + Amla + Aloe vera (blood detox stack)",note:"Caution: limit duration"},
+  {cat:"herb",item:"Aloe Vera",benefit:"Gut lining repair, skin, cooling, anti-inflammatory",combo:"Neem + Amla + Aloe vera",note:"Gel only internally"},
+  {cat:"herb",item:"Mint (Pudina)",benefit:"Digestive stimulant, reduces bloating, cooling",combo:"With curd or buttermilk",note:"Digestive herb"},
+  {cat:"herb",item:"Ashwagandha",benefit:"Adaptogen — stress, testosterone, strength, sleep",combo:"Ashwagandha + Milk + Dates (strength stack)",note:"Avoid excess"},
+  {cat:"herb",item:"Brahmi",benefit:"Memory, focus, neurological calm, anxiety",combo:"Brahmi + Almond + Honey (brain stack)",note:"Brain tonic"},
+  {cat:"herb",item:"Turmeric (Haldi)",benefit:"Curcumin — anti-inflammatory, joint, immunity, liver",combo:"Turmeric + Black pepper (2000× curcumin absorption)",note:"Excess = acidity"},
+  {cat:"herb",item:"Ginger (Adrak)",benefit:"Digestive, anti-nausea, anti-inflammatory, metabolism",combo:"Ginger + Tulsi + Lemon (cold remedy)",note:"Universal"},
+  {cat:"herb",item:"Garlic",benefit:"Allicin — antibiotic, heart, BP, cholesterol",combo:"Garlic + Lemon + Honey (heart stack)",note:"Raw = strongest"},
+  {cat:"herb",item:"Moringa",benefit:"Iron, calcium, Vitamin C, protein, energy",combo:"With warm water or dal",note:"Nutrient dense tree"},
+  {cat:"herb",item:"Fenugreek (Methi)",benefit:"Blood sugar control, digestion, testosterone support",combo:"With warm water on empty stomach",note:"Hormonal herb"},
+
+  {cat:"spice",item:"Black pepper",benefit:"Piperine — absorption enhancer, anti-inflammatory",combo:"Always with turmeric — enhances curcumin by ~2000×",note:"Bioavailability key"},
+  {cat:"spice",item:"Cinnamon",benefit:"Blood sugar regulation, anti-inflammatory, warming",combo:"With oats or sweet potato",note:"Metabolic spice"},
+  {cat:"spice",item:"Clove",benefit:"Eugenol — pain relief, antifungal, antioxidant",combo:"With ginger tea",note:"Dental + gut"},
+  {cat:"spice",item:"Cardamom (Elaichi)",benefit:"Digestion, detox, breath, antioxidant",combo:"In chai or warm milk",note:"Digestive"},
+  {cat:"spice",item:"Cumin (Jeera)",benefit:"Iron, digestion, anti-bloating",combo:"Jeera water on empty stomach",note:"Gut classic"},
+  {cat:"spice",item:"Ajwain (Carom seeds)",benefit:"Gut spasm relief, bloating, appetite",combo:"With warm water",note:"Indian gut spice"},
+  {cat:"spice",item:"Saffron (Kesar)",benefit:"Antidepressant, mood, antioxidant, hormonal",combo:"With warm milk",note:"Mood + hormones"},
+
+  {cat:"broth",item:"Bone broth",benefit:"Collagen, glycine, gut repair, joint health, minerals",combo:"With ginger and turmeric",note:"Recovery base"},
+  {cat:"broth",item:"Chicken soup",benefit:"Immune support, hydration, anti-inflammatory",combo:"With garlic, ginger, vegetables",note:"Universal healing"},
+  {cat:"broth",item:"Miso soup",benefit:"Probiotic, B vitamins, umami minerals",combo:"With tofu and seaweed",note:"Japanese daily"},
+  {cat:"broth",item:"Dal soup",benefit:"Plant protein, iron, B vitamins, easy digestion",combo:"With lemon and ghee",note:"Indian healing"},
+  {cat:"broth",item:"Vegetable soup/stew",benefit:"Micronutrients, hydration, fibre, alkalising",combo:"With bone broth base",note:"Recovery + illness"},
+
+  {cat:"combo",item:"Immunity stack",benefit:"Antiviral, antibacterial, anti-inflammatory, fever",combo:"Tulsi + Ginger + Turmeric + Black pepper",note:"Daily or seasonal"},
+  {cat:"combo",item:"Brain + focus stack",benefit:"Memory, neurological calm, focus, anxiety relief",combo:"Brahmi + Almond + Honey",note:"Morning or study"},
+  {cat:"combo",item:"Strength stack",benefit:"Muscle, stamina, testosterone, recovery",combo:"Ashwagandha + Milk + Dates",note:"Post workout"},
+  {cat:"combo",item:"Heart health stack",benefit:"BP control, LDL reduction, blood thinning",combo:"Garlic + Lemon + Honey",note:"Morning, fasted"},
+  {cat:"combo",item:"Blood detox stack",benefit:"Liver, blood purification, skin, infections",combo:"Neem + Amla + Aloe vera",note:"Short cycles only"},
+  {cat:"combo",item:"Curcumin absorption stack",benefit:"Anti-inflammatory maximised",combo:"Turmeric + Black pepper (+ fat like ghee)",note:"Always together"},
+  {cat:"combo",item:"Iron absorption stack",benefit:"Iron uptake maximised from plant sources",combo:"Spinach + Lemon (Vitamin C)",note:"Daily lunch"},
+  {cat:"combo",item:"Complete daily plate",benefit:"All 8 nutritional pillars covered",combo:"Rice/Roti + Dal + 2 sabzi + Ghee + Curd + 1 fruit",note:"Universal template"},
+
+  {cat:"hormone",item:"Zinc foods",benefit:"Ovulation support, progesterone production, testosterone",combo:"Pumpkin seeds + shellfish",note:"Corpus luteum"},
+  {cat:"hormone",item:"Vitamin B6 foods",benefit:"Hormone regulation, egg development, mood",combo:"Banana + spinach + chickpea",note:"Luteal phase"},
+  {cat:"hormone",item:"Vitamin C foods",benefit:"Stimulates progesterone in ovaries, iron absorption",combo:"Amla + citrus + broccoli",note:"Ovulation support"},
+  {cat:"hormone",item:"Healthy fats for hormones",benefit:"Cholesterol → pregnenolone → progesterone pathway",combo:"Avocado + walnut + ghee",note:"Hormone precursor"},
+  {cat:"hormone",item:"Magnesium foods",benefit:"Pituitary regulation, PMS, sleep, stress",combo:"Dark chocolate + walnuts + spinach",note:"Pituitary"},
+  {cat:"hormone",item:"Ashwagandha",benefit:"Cortisol control → protects hormonal balance",combo:"With milk at night",note:"Adaptogen"},
+  {cat:"hormone",item:"Saffron",benefit:"Mood regulation, hormonal balance, antidepressant",combo:"With warm milk",note:"Mood hormones"},
+  {cat:"hormone",item:"Fenugreek",benefit:"Testosterone support, blood sugar, digestion",combo:"Seeds soaked overnight",note:"Male + female"},
+];
+
+const catColors = {
+  grain:"tag-amber", fermented:"tag-teal", protein:"tag-blue",
+  vegetable:"tag-green", fat:"tag-amber", fruit:"tag-pink",
+  herb:"tag-teal", spice:"tag-coral", broth:"tag-purple",
+  combo:"tag-blue", hormone:"tag-green"
+};
+
+const catLabels = {
+  grain:"Grain", fermented:"Fermented", protein:"Protein",
+  vegetable:"Vegetable", fat:"Fat & Dairy", fruit:"Fruit",
+  herb:"Herb & Root", spice:"Spice", broth:"Broth & Soup",
+  combo:"Combination", hormone:"Hormone Support"
+};
+
+const sectionOrder = ["hormone","grain","fermented","protein","vegetable","fat","fruit","herb","spice","broth","combo"];
+
+let activeFilter = "all";
+
+function setFilter(f, btn){
+  activeFilter = f;
+  document.querySelectorAll(".filter-btn").forEach(b=>b.classList.remove("active"));
+  btn.classList.add("active");
+  renderTables();
+}
+
+function filterAll(){ renderTables(); }
+
+function renderTables(){
+  const q = (document.getElementById("searchInput").value||"").toLowerCase();
+  const container = document.getElementById("tableContainer");
+  container.innerHTML = "";
+
+  const filtered = data.filter(d=>{
+    const matchCat = activeFilter==="all" || d.cat===activeFilter;
+    const matchQ = !q || d.item.toLowerCase().includes(q) || d.benefit.toLowerCase().includes(q) || d.combo.toLowerCase().includes(q) || d.note.toLowerCase().includes(q);
+    return matchCat && matchQ;
+  });
+
+  if(filtered.length===0){
+    container.innerHTML = '<div class="no-results"><i class="ti ti-search" style="font-size:24px;display:block;margin-bottom:8px;opacity:0.4"></i>No items match your search</div>';
+    return;
+  }
+
+  const grouped = {};
+  sectionOrder.forEach(s=>{ grouped[s]=[] });
+  filtered.forEach(d=>{ if(grouped[d.cat]) grouped[d.cat].push(d); });
+
+  sectionOrder.forEach(sec=>{
+    const items = grouped[sec];
+    if(!items||items.length===0) return;
+    const card = document.createElement("div");
+    card.className = "section-card";
+    card.innerHTML = `<div class="section-header">
+      <i class="ti ti-leaf section-icon" aria-hidden="true"></i>
+      <span class="section-title">${catLabels[sec]||sec}</span>
+      <span class="section-count">${items.length} item${items.length!==1?"s":""}</span>
+    </div>
+    <table>
+      <colgroup>
+        <col class="col-item"><col class="col-cat"><col class="col-benefit"><col class="col-combo"><col class="col-note">
+      </colgroup>
+      <thead><tr>
+        <th>Item</th>
+        <th>Category</th>
+        <th>Key benefits</th>
+        <th class="col-combo">Combination / pairing</th>
+        <th class="col-note">Notes</th>
+      </tr></thead>
+      <tbody>${items.map(d=>`<tr>
+        <td style="font-weight:500">${d.item}</td>
+        <td><span class="tag ${catColors[d.cat]||'tag-gray'}">${catLabels[d.cat]||d.cat}</span></td>
+        <td>${d.benefit}</td>
+        <td class="col-combo" style="color:var(--color-text-secondary)">${d.combo}</td>
+        <td class="col-note"><span class="tag tag-green">${d.note}</span></td>
+      </tr>`).join("")}</tbody>
+    </table>`;
+    container.appendChild(card);
+  });
+
+  document.getElementById("verdictBox").style.display = (activeFilter==="all"&&!q) ? "" : "none";
+}
+
+renderTables();
+</script>

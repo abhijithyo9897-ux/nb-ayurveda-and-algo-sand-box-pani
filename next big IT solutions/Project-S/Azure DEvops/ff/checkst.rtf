@@ -1,0 +1,819 @@
+{\rtf1\fbidis\ansi\ansicpg1252\deff0\nouicompat\deflang1033{\fonttbl{\f0\fnil\fcharset0 Calibri;}{\f1\fnil Calibri;}{\f2\fnil\fcharset1 Segoe UI Symbol;}{\f3\fnil\fcharset1 Segoe UI Symbol;}{\f4\fnil\fcharset1 Segoe UI Emoji;}{\f5\fnil\fcharset1 Cambria Math;}{\f6\fnil\fcharset0 Cambria Math;}{\f7\fnil Cambria Math;}{\f8\fnil Segoe UI Symbol;}}
+{\colortbl ;\red255\green0\blue0;\red247\green150\blue70;\red128\green158\blue194;\red155\green187\blue89;\red255\green255\blue0;}
+{\*\generator Riched20 10.0.19041}{\*\mmathPr\mmathFont5\mwrapIndent1440 }\viewkind4\uc1 
+\pard\sa200\sl276\slmult1\cf1\f0\fs22\lang9 Figma (The Industry Standard)\par
+\cf2 Framer (The "No-Code" Powerhouse)Creating a high-conversion landing page or a marketing site where visual flair and animation are more important than complex backend logic.\par
+\cf3 Sketch (The Mac Native)\par
+Core Features: Native macOS performance, robust vector editing, and a massive plugin ecosystem.\par
+\par
+Purpose: Focused, offline-capable UI design for Apple-centric design teams who prefer a native application over a browser-based tool.\par
+\par
+Use Case: Designing iOS-specific applications where strict adherence to Apple\f1\rquote\f0 s Human Interface Guidelines is critical.\par
+\par
+Real-World Example: Apple. (Historically and currently used internally for many macOS/iOS native interface designs).\par
+
+\pard\sl240\slmult1\cf4\par
+How Angular & React communicate\par
+\f2\u10060?\f1  \f0 What NOT to do\par
+\par
+Share state directly\par
+\par
+Import React inside Angular logic\par
+\par
+Use window globals for auth\par
+--\par
+What TO do\par
+Option A \f1\emdash  Micro-Frontend (Best)\par
+\par
+Module Federation\par
+\par
+Lazy load React apps\par
+\par
+Option B \emdash  Web Component\par
+\par
+React exported as custom element\par
+\par
+Option C \emdash  iFrame (only for risky modules)\par
+\par
+For 3rd-party or untrusted code\par
+\par
+\f3\u-10179?\u-9012?\f1  \f0 Angular remains the boss\par
+--\par
+Where things can go BAD (important)\par
+\f3\u-10179?\u-8536?\f1  \f0 1. Security bypass risk\par
+Problem\par
+\par
+If React:\par
+\par
+Stores tokens\par
+\par
+Makes direct DB calls\par
+\par
+Implements its own auth\par
+\par
+\f4\u10145?\u-497?\f1  \f0 You risk:\par
+\par
+Privilege escalation\par
+\par
+Data leakage\par
+\par
+Fix\par
+\par
+Tokens only in HTTP-only cookies\par
+\par
+API gateway validates everything\par
+\par
+React treated as \f1\ldblquote\f0 untrusted UI\f1\rdblquote\f0\par
+\par
+\f3\u-10179?\u-8536?\f1  \f0 2. Data ownership confusion\par
+Problem\par
+\par
+Both Angular & React:\par
+\par
+Transform data differently\par
+\par
+Assume different schemas\par
+\par
+\f4\u10145?\u-497?\f1  \f0 Leads to:\par
+\par
+Silent data corruption\par
+\par
+UI mismatch bugs\par
+\par
+Fix\par
+\par
+Shared API contracts (OpenAPI)\par
+\par
+Versioned APIs\par
+\par
+Backend validation always wins\par
+\par
+\f3\u-10179?\u-8536?\f1  \f0 3. Performance regression\par
+Problem\par
+\par
+Loading Angular + React + shared libs\par
+\par
+Duplicate React runtime if careless\par
+\par
+Fix\par
+\par
+Lazy-load React only when needed\par
+\par
+Share vendor bundles\par
+\par
+Use CDN caching\par
+\par
+\f3\u-10179?\u-8536?\f1  \f0 4. Debugging & observability hell\par
+Problem\par
+\par
+Error in React looks like Angular issue\par
+\par
+Stack traces cross boundaries\par
+\par
+Fix\par
+\par
+Centralized logging\par
+\par
+Correlation IDs\par
+\par
+Framework-aware error tagging\par
+\par
+\f3\u-10179?\u-8536?\f1  \f0 5. Team boundary problems (MOST COMMON)\par
+Problem\par
+\par
+React team wants API changes fast\par
+\par
+Angular team enforces process\par
+\par
+Conflict escalates\par
+\par
+Fix\par
+\par
+API contracts first\par
+\par
+Backend team arbitrates\par
+\par
+Frontends are consumers only\par
+\par
+\f3\u-497?\u8419?\f0  When this architecture works BEST\par
+\f2\u9989?\f1  \f0 Ideal scenarios\par
+\par
+Large CRM\par
+\par
+Long-lived system\par
+\par
+Angular legacy + React innovation\par
+\par
+Different teams owning different modules\par
+\par
+Examples:\par
+\par
+Analytics dashboards (React)\par
+\par
+Visual builders (React)\par
+\par
+Heavy forms & workflows (Angular)\par
+\par
+\f3\u-497?\u8419?\f0  When this goes wrong\par
+\f2\u10060?\f1  \f0 Bad idea if\par
+\par
+Small team (<5 devs)\par
+\par
+MVP / early startup\par
+\par
+No API governance\par
+\par
+No DevOps maturity\par
+\par
+In these cases:\par
+\par
+You\f1\rquote\f0 ll spend more time integrating than building features.\par
+\par
+\f3\u-497?\u8419?\f0  Database perspective (often misunderstood)\par
+Frontend does NOT \f1\ldblquote\f0 merge\f1\rdblquote  \f0 databases.\par
+\par
+Instead:\par
+\par
+One database\par
+\par
+Multiple logical views\par
+\par
+Backend controls access\par
+\par
+Angular & React are just windows into the same system.\par
+\par
+\f3\u-497?\u8419?\f0  Final verdict (very honest)\par
+\par
+Yes, your plan is valid and production-proven \f1\emdash  if Angular remains the system owner and React stays a feature island.\par
+\par
+Safe if:\par
+\par
+\f2\u10004?\f1  \f0 Angular = shell\par
+\f2\u10004?\f1  \f0 React = isolated features\par
+\f2\u10004?\f1  \f0 API = single source of truth\par
+\par
+Dangerous if:\par
+\par
+\f2\u10060?\f1  \f0 React touches auth or DB\par
+\f2\u10060?\f1  \f0 State is shared directly\par
+\f2\u10060?\f1  \f0 Business rules leak to frontend\par
+--\par
+Yes \f1\emdash  there are several solid structures other than a monorepo, and in many real systems monorepo is actually the wrong choice.\par
+\par
+Below is a deep, structured breakdown of all viable alternatives, when they\rquote re better, and where they break, specifically for your Angular shell + React features + shared backend/DB scenario.\par
+\par
+\f3\u-497?\u8419?\f0  Multi-Repo (Polyrepo) \f1\emdash  the classic alternative\par
+\f3\u-10179?\u-8903?\f1  \f0 Structure\par
+crm-angular/\par
+react-analytics/\par
+react-builder/\par
+api-gateway/\par
+auth-service/\par
+\par
+\par
+Each repo:\par
+\par
+Own CI/CD\par
+\par
+Own release cycle\par
+\par
+Own framework rules\par
+\par
+\f2\u9989?\f1  \f0 Pros\par
+\par
+Strong isolation\par
+\par
+Clear ownership\par
+\par
+Independent scaling\par
+\par
+Better security boundaries\par
+\par
+\f2\u10060?\f1  \f0 Cons\par
+\par
+Version drift\par
+\par
+Dependency duplication\par
+\par
+Harder cross-repo changes\par
+\par
+\f2\u9989?\f1  \f0 Best for\par
+\par
+Large orgs\par
+\par
+Separate teams\par
+\par
+Long-lived systems\par
+\par
+\f3\u-10179?\u-9012?\f1  \f0 Most enterprises use polyrepo\par
+\par
+\f3\u-497?\u8419?\f0  Hybrid Repo (Shell + External MFEs)\par
+\par
+This is extremely common.\par
+\par
+\f3\u-10179?\u-8903?\f1  \f0 Structure\par
+crm-angular-shell/   \f5\u8592?\f1  \f0 main repo\par
+react-reports/       \f5\u8592?\f1  \f0 separate repo\par
+react-ai-builder/    \f5\u8592?\f1  \f0 separate repo\par
+\par
+\par
+Angular shell is stable\par
+\par
+React apps evolve independently\par
+\par
+Integrated at runtime (MFE)\par
+\par
+\f2\u9989?\f1  \f0 Pros\par
+\par
+Angular stays clean\par
+\par
+React teams move fast\par
+\par
+Easier governance\par
+\par
+\f2\u10060?\f1  \f0 Cons\par
+\par
+More integration work\par
+\par
+Needs strong API contracts\par
+\par
+\f2\u9989?\f1  \f0 Best for\par
+\par
+Angular-first systems\par
+\par
+Gradual React adoption\par
+\par
+\f3\u-497?\u8419?\f0  Runtime Composition (No Shared Repo)\par
+\f3\u-10179?\u-8903?\f1  \f0 Structure\par
+crm.company.com\par
+reports.company.com\par
+builder.company.com\par
+\par
+\par
+Separate deploys\par
+\par
+Same auth\par
+\par
+Same backend\par
+\par
+\f2\u9989?\f1  \f0 Pros\par
+\par
+Maximum isolation\par
+\par
+Zero frontend coupling\par
+\par
+Simple mental model\par
+\par
+\f2\u10060?\f1  \f0 Cons\par
+\par
+UX consistency harder\par
+\par
+Navigation complexity\par
+\par
+\f2\u9989?\f1  \f0 Best for\par
+\par
+Security-heavy systems\par
+\par
+Regulated environments\par
+\par
+\f3\u-497?\u8419?\f0  Web Components Architecture\par
+\par
+Frameworks talk via custom elements, not repos.\par
+\par
+\f3\u-10179?\u-8903?\f1  \f0 Structure\par
+ui-components/\par
+crm-angular/\par
+react-features/\par
+\par
+\par
+Each feature exposes:\par
+\par
+<react-report />\par
+\par
+\f2\u9989?\f1  \f0 Pros\par
+\par
+Framework-agnostic\par
+\par
+Clear contracts\par
+\par
+No framework lock-in\par
+\par
+\f2\u10060?\f1  \f0 Cons\par
+\par
+Performance overhead\par
+\par
+DX friction\par
+\par
+Tooling complexity\par
+\par
+\f2\u9989?\f1  \f0 Best for\par
+\par
+Design systems\par
+\par
+Cross-framework UI reuse\par
+\par
+\f3\u-497?\u8419?\f0  Backend-driven UI (Advanced)\par
+\par
+Frontend is just a renderer.\par
+\par
+\f3\u-10179?\u-8903?\f1  \f0 Structure\par
+Angular Shell\par
+\f1    \f5\u8595?\f0\par
+JSON UI Schema\par
+\f1    \f5\u8595?\f0\par
+React/Vue Renderers\par
+\par
+\f2\u9989?\f1  \f0 Pros\par
+\par
+Centralized control\par
+\par
+A/B testing\par
+\par
+Feature flags\par
+\par
+\f2\u10060?\f1  \f0 Cons\par
+\par
+Complex\par
+\par
+Hard to debug\par
+\par
+Overkill for most CRMs\par
+\par
+\f2\u9989?\f1  \f0 Best for\par
+\par
+Large multi-tenant platforms\par
+\par
+Low-code systems\par
+\par
+\f3\u-497?\u8419?\f0  Decision matrix (monorepo vs others)\par
+Structure\tab Team Size\tab Complexity\tab Governance\tab Flexibility\par
+Monorepo\tab Small\f1\endash Medium\tab Medium\tab High\tab Medium\par
+Polyrepo\tab Large\tab High\tab Medium\tab High\par
+Hybrid\tab Medium\endash Large\tab Medium\tab High\tab High\par
+Runtime-only\tab Any\tab Low\tab Medium\tab Very High\par
+Web Components\tab Medium\tab High\tab High\tab Medium\par
+\f3\u-497?\u8419?\f0  Where monorepo actually becomes BAD\par
+\par
+\f2\u10060?\f1  \f0 Many teams think monorepo = best practice\par
+But it fails when:\par
+\par
+Teams deploy at different speeds\par
+\par
+Frameworks upgrade independently\par
+\par
+Security boundaries matter\par
+\par
+Repo becomes too slow to build\par
+\par
+\f3\u-10179?\u-9012?\f1  \f0 Monorepo \f5\u8800?\f1  \f0 scalable by default\par
+\par
+\f3\u-497?\u8419?\f0  My recommendation for YOUR scenario\par
+\par
+Based on:\par
+\par
+Angular core CRM\par
+\par
+React feature islands\par
+\par
+Shared DB via APIs\par
+\par
+Long-lived system\par
+\par
+\f3\u-10178?\u-8889?\f1  \f0 Best fit\par
+\par
+\f3\u-10179?\u-9143?\f1  \f0 Hybrid structure\par
+\par
+Angular shell repo\par
+\par
+React features in separate repos\par
+\par
+Backend owns data & auth\par
+\par
+This gives:\par
+\par
+Control\par
+\par
+Safety\par
+\par
+Flexibility\par
+\par
+Future-proofing\par
+\par
+\f3\u-497?\u8419?\f0  Final truth (very important)\par
+\par
+Repository structure is an organizational decision first, and a technical decision second.\par
+\par
+Choose based on:\par
+\par
+Team boundaries\par
+\par
+Release cadence\par
+\par
+Security model\par
+\par
+\par
+Not trends.\par
+--\par
+\cf0 Styling\f6  & \f0 UI\f6  \f0 Systems\par
+The\f6  \f0 "Paint"\f6  \f7\emdash  \f0 How\f6  \f0 the\f6  \f0 application\f6  \f0 looks\f6  \f0 and\f6  \f0 feels\f6 .\f0\par
+\par
+Tailwind\f6  \f0 CSS\f6  (\f0 The\f6  \f0 Utility\f6 -\f0 First\f6  \f0 King\f6 )\f0\par
+Core\f6  \f0 Features\f6 : \f0 Low\f6 -\f0 level\f6  \f0 utility\f6  \f0 classes\f6  (\f0 e\f6 .\f0 g\f6 ., \f0 flex\f6 , \f0 pt\f6 -\f0 4\f6 , \f0 text\f6 -\f0 center\f6 ) \f0 that\f6  \f0 let\f6  \f0 you\f6  \f0 style\f6  \f0 directly\f6  \f0 in\f6  \f0 your\f6  \f0 HTML\f6 /\f0 JSX\f6  \f0 without\f6  \f0 writing\f6  \f0 custom\f6  \f0 CSS\f6  \f0 files\f6 .\f0\par
+\par
+Purpose\f6 : \f0 To\f6  \f0 speed\f6  \f0 up\f6  \f0 development\f6  \f0 by\f6  \f0 removing\f6  \f0 the\f6  \f0 need\f6  \f0 to\f6  \f0 switch\f6  \f0 context\f6  \f0 between\f6  \f0 HTML\f6  \f0 and\f6  \f0 CSS\f6  \f0 files\f6 .\f0\par
+\par
+Use\f6  \f0 Case\f6 : \f0 Rapidly\f6  \f0 building\f6  \f0 a\f6  \f0 custom\f6  \f0 design\f6  \f0 system\f6  \f0 that\f6  \f0 doesn't\f6  \f0 look\f6  \f0 like\f6  \f0 a\f6  \f0 generic\f6  \f0 template\f6 .\f0\par
+\par
+Real\f6 -\f0 World\f6  \f0 Example\f6 : \f0 OpenAI\f6  (\f0 ChatGPT\f6 ). \f0 The\f6  \f0 clean\f6 , \f0 minimal\f6 , \f0 and\f6  \f0 highly\f6  \f0 responsive\f6  \f0 interface\f6  \f0 of\f6  \f0 ChatGPT\f6  \f0 is\f6  \f0 styled\f6  \f0 using\f6  \f0 Tailwind\f6  \f0 CSS\f6  \f0 for\f6  \f0 rapid\f6  \f0 iteration\f6 .\f0\par
+\par
+Storybook\f6  (\f0 The\f6  \f0 Component\f6  \f0 Library\f6 )\f0\par
+Core\f6  \f0 Features\f6 : \f0 A\f6  \f0 sandbox\f6  \f0 environment\f6  \f0 to\f6  \f0 build\f6  \f0 UI\f6  \f0 components\f6  \f0 in\f6  \f0 isolation\f6  (\f0 outside\f6  \f0 the\f6  \f0 main\f6  \f0 app\f6 ) \f0 and\f6  \f0 document\f6  \f0 them\f6  \f0 automatically\f6 .\f0\par
+\par
+Purpose\f6 : \f0 To\f6  \f0 treat\f6  \f0 UI\f6  \f0 components\f6  (\f0 buttons\f6 , \f0 headers\f6 , \f0 forms\f6 ) \f0 as\f6  \f0 independent\f6  \f0 products\f6 , \f0 ensuring\f6  \f0 they\f6  \f0 work\f6  \f0 correctly\f6  \f0 before\f6  \f0 being\f6  \f0 added\f6  \f0 to\f6  \f0 the\f6  \f0 main\f6  \f0 app\f6 .\f0\par
+\par
+Use\f6  \f0 Case\f6 : \f0 A\f6  \f0 "Design\f6  \f0 System"\f6  \f0 team\f6  \f0 building\f6  \f0 a\f6  \f0 library\f6  \f0 of\f6  \f0 inputs\f6  \f0 and\f6  \f0 buttons\f6  \f0 that\f6  \f0 will\f6  \f0 be\f6  \f0 used\f6  \f0 by\f6  \f0 10\f6  \f0 different\f6  \f0 product\f6  \f0 squads\f6 .\f0\par
+\par
+Real\f6 -\f0 World\f6  \f0 Example\f6 : \f0 Airbnb\f6 . \f0 They\f6  \f0 use\f6  \f0 a\f6  \f0 tool\f6  \f0 similar\f6  \f0 to\f6  \f0 Storybook\f6  \f0 to\f6  \f0 manage\f6  \f0 their\f6  \f0 "Design\f6  \f0 Language\f6  \f0 System"\f6  (\f0 DLS\f6 ), \f0 ensuring\f6  \f0 a\f6  \f0 booking\f6  \f0 card\f6  \f0 looks\f6  \f0 the\f6  \f0 same\f6  \f0 on\f6  \f0 every\f6  \f0 page\f6 .\par
+\par
+4. Handoff & CollaborationThe "Bridge" \f7\emdash  \f6 Moving from design to code.ZeplinCore Features: Automatic generation of code snippets (CSS, Swift, Android XML) from designs, asset export, and style guides.Purpose: To translate visual designs into technical specs that developers can understand without needing to learn design tools.Use Case: A designer hands off a mobile app screen to a developer; Zeplin tells the developer exactly how many pixels of padding to use and provides the color hex codes.Real-World Example: Starbucks. Their digital product teams have used Zeplin to bridge the gap between their creative studio and app engineers.5. Testing & Quality AssuranceThe "Safety Net" \f7\emdash  \f6 Ensuring it works.Cypress / PlaywrightCore Features: End-to-end (E2E) testing that simulates a real user clicking buttons, filling forms, and navigating pages.Purpose: To automatically test the "critical paths" of an app (e.g., "Can a user actually log in and buy an item?") every time code is updated.Use Case: Running a test suite before every deployment to ensure a new feature didn't break the login page.Real-World Example: Netflix. They use rigorous E2E testing tools to ensure that no matter what update they push, the "Play" button always works for millions of users.Summary Table: The 2025 "Modern Stack"CategoryTool of ChoiceBest For...DesignFigmaReal-time collaboration & Design SystemsFrontendReact (w/ Next.js)Dynamic, high-performance web appsStylingTailwind CSSRapid, custom styling without bloatDocumentationStorybookOrganizing & testing UI componentsTestingPlaywrightAutomating user interactions for QA\par
+---\par
+
+\pard\sa200\sl276\slmult1\highlight5\f0\lang9 graph TD\par
+    subgraph "AWS Cloud Infrastructure (Built via Terraform)"\par
+        style AWS fill:#fff4e6,stroke:#ff9900,stroke-width:2px,stroke-dasharray: 5 5\par
+\par
+        subgraph "User Environment (Browsers)"\par
+            style BrowserZone fill:#e6f7ff,stroke:#007bff\par
+            AngularApp[\f3\u-10179?\u-9116?\f1  \f0 Main App<br/>(Angular + RxJS)]\par
+            ReactDashboard[\f4\u-10179?\u-8843?\u-497?\f1  \f0 Admin Dashboard<br/>(React Flow)]\par
+        end\par
+\par
+        subgraph "Kubernetes Cluster (K8s) - Orchestration"\par
+            style K8s fill:#f0f0f5,stroke:#326ce5\par
+            Ingress[\f3\u-10179?\u-8534?\f1  \f0 Ingress Controller<br/>(The Entry Door)]\par
+\par
+            subgraph "Docker Containers (Microservices Layer)"\par
+                style Containers fill:#e6fff2,stroke:#00c853\par
+                NodeSvc[\f4\u9881?\u-497?\f1  \f0 NodeJS + Express API<br/>(Main Service)]\par
+                SpringSvc[\f2\u9749?\f1  \f0 Spring Boot API<br/>(Payment/Complex Service)]\par
+                InngestSvc[\f2\u9889?\f1  \f0 Inngest<br/>(Event/Background Jobs)]\par
+            end\par
+\par
+            subgraph "Data & Caching Layer"\par
+                style Data fill:#fff0f0,stroke:#d32f2f\par
+                Redis[(\f3\u-10179?\u-8576?\f1  \f0 Redis Cache)]\par
+                Postgres[(\f4\u-10179?\u-8764?\u-497?\f1  \f0 PostgreSQL DB<br/>- RDBMS / SQL -)]\par
+                NoSQLDB[(\f3\u-10179?\u-8986?\f1  \f0 NoSQL DB<br/>e.g., Mongo)]\par
+            end\par
+        end\par
+    end\par
+\par
+    %% --- THE FLOWS ---\par
+\par
+    %% 1. User Request Flow\par
+    AngularApp -- "1. HTTP Request (GET /user)" --> Ingress\par
+    ReactDashboard -- "HTTP Request" --> Ingress\par
+\par
+    %% 2. Ingress Routing\par
+    Ingress -- "Routing" --> NodeSvc\par
+    Ingress -- "Routing" --> SpringSvc\par
+\par
+    %% 3. Backend Logic & Caching\par
+    NodeSvc -- "2a. Check Cache?" --> Redis\par
+    NodeSvc -- "\f2\u9889?\f1  \f0 Trigger Job" --> InngestSvc\par
+\par
+    %% 4. Database Interaction (NOT JSON YET)\par
+    NodeSvc -- "3a. SQL Query (SELECT *...)" --> Postgres\par
+    SpringSvc -- "DB Query" --> NoSQLDB\par
+\par
+    %% 5. RAW JSON RESPONSE FLOW (The crucial part)\par
+    Postgres -- "4a. Raw DB Rows" --> NodeSvc\par
+    NodeSvc -- "\f2\u9989?\f1  \f0 5. RAW JSON RESPONSE<br/>\{ 'name': 'Rahul' \}" --> Ingress\par
+    Ingress -- "\f2\u9989?\f1  \f0 RAW JSON RESPONSE" --> AngularApp\par
+\par
+    %% RxJS Handling\par
+    AngularApp -- "RxJS Stream Manages Data" --> AngularApp\par
+
+\pard\sl240\slmult1\highlight0 --\par
+What is Ingress (simple but accurate)\par
+In Kubernetes:\par
+\par
+Ingress is the traffic entry rulebook for HTTP/HTTPS traffic coming into your cluster.\par
+\par
+It does NOT handle traffic by itself.\par
+\par
+You need 3 things:\par
+\par
+Client \f5\u8594? Ingress Controller \u8594? Service \u8594? Pod\par
+\par
+Ingress = rules\par
+Ingress Controller = actual traffic handler\par
+\par
+Examples of controllers:\par
+\par
+NGINX Ingress\par
+\par
+AWS ALB Ingress\par
+\par
+Traefik\par
+\par
+HAProxy\par
+\par
+\f4 2\u-497?\f2\u8419? What Ingress actually does (real capabilities)\par
+\par
+Ingress is mainly for:\par
+\par
+\u9989? Path-based routing\par
+\u9989? Host-based routing\par
+\u9989? TLS termination\par
+\u9989? Basic auth / headers\par
+\u9989? URL rewriting\par
+\par
+Example\par
+crm.company.com        \f5\u8594? Angular shell\par
+crm.company.com/reports \u8594? React MFE\par
+api.company.com        \u8594? Backend APIs\par
+\par
+\par
+All handled by Ingress rules.\par
+\par
+\f4 3\u-497?\f2\u8419? What Ingress is NOT good at (important)\par
+\par
+Ingress is NOT designed for:\par
+\par
+\u10060? Advanced traffic shaping\par
+\u10060? Service-to-service security\par
+\u10060? Fine-grained retries/circuit breaking\par
+\u10060? Non-HTTP protocols (mostly)\par
+\u10060? Complex authentication logic\par
+\par
+This is where alternatives come in.\par
+\par
+\f4 4\u-497?\f2\u8419? Ingress vs ALL alternatives (by purpose)\par
+\f3\u-10178?\u-8889? Purpose: External HTTP entry (most common)\par
+\f2\u9989? Ingress (Best fit)\par
+\par
+Use when:\par
+\par
+Web apps (Angular/React)\par
+\par
+REST APIs\par
+\par
+Simple routing\par
+\par
+Examples:\par
+\par
+CRM UI\par
+\par
+Admin portals\par
+\par
+Public APIs\par
+\par
+\f3\u-10179?\u-9012? Ingress is the default choice here\par
+\par
+\u-10178?\u-8888? Purpose: Cloud-native load balancing\par
+\u-10179?\u-8959? Alternative: Cloud Load Balancer\par
+\par
+Examples:\par
+\par
+AWS ALB / NLB\par
+\par
+GCP Load Balancer\par
+\par
+Azure Application Gateway\par
+\par
+When better than Ingress\par
+\par
+Native cloud integrations\par
+\par
+Managed TLS\par
+\par
+WAF integration\par
+\par
+Lower ops overhead\par
+\par
+Typical pattern\par
+Internet \f5\u8594? Cloud LB \u8594? Ingress \u8594? Services\par
+\par
+\par
+or sometimes:\par
+\par
+Internet \u8594? Cloud LB \u8594? Services (no ingress)\par
+\par
+\f3\u-10178?\u-8887? Purpose: Service-to-service communication (internal)\par
+\u-10179?\u-8923? Alternative: Service Mesh (Istio / Linkerd)\par
+Why Ingress fails here\par
+\par
+Ingress only handles north\f8\endash south traffic\par
+Mesh handles east\endash west traffic\par
+\par
+Service Mesh gives:\par
+\par
+mTLS\par
+\par
+Retries\par
+\par
+Circuit breakers\par
+\par
+Observability\par
+\par
+Zero-trust networking\par
+\par
+\f3\u-10179?\u-9012? Ingress + Service Mesh is common in large systems\par
+\par
+\f4 4\u-497?\f2\u8419? Purpose: API management & security\par
+\f3\u-10179?\u-8944? Alternative: API Gateway\par
+\par
+Examples:\par
+\par
+Kong\par
+\par
+AWS API Gateway\par
+\par
+Apigee\par
+\par
+Ambassador\par
+\par
+Why use this instead of Ingress\par
+\par
+Rate limiting\par
+\par
+API keys\par
+\par
+OAuth\par
+\par
+Versioning\par
+\par
+Monetization\par
+\par
+Request validation\par
+\par
+Pattern\par
+Client \f5\u8594? API Gateway \u8594? Services\par
+\par
+\par
+Ingress may still exist, but:\par
+\par
+Gateway handles APIs\par
+\par
+Ingress handles UIs\par
+\par
+\f4 5\u-497?\f2\u8419? Purpose: High-performance / TCP / gRPC traffic\par
+\u9889? Alternative: L4 Load Balancer\par
+\par
+Ingress is L7 (HTTP).\par
+\par
+For:\par
+\par
+gRPC\par
+\par
+WebSockets\par
+\par
+Databases\par
+\par
+Streaming\par
+\par
+Use:\par
+\par
+AWS NLB\par
+\par
+MetalLB\par
+\par
+Envoy at L4\par
+\par
+\f4 6\u-497?\f2\u8419? Purpose: Multi-cluster or global traffic\par
+\f3\u-10180?\u-8435? Alternative: Global Traffic Manager\par
+\par
+Examples:\par
+\par
+Route53\par
+\par
+Cloudflare\par
+\par
+GSLB\par
+\par
+Handles:\par
+\par
+Geo-routing\par
+\par
+Failover\par
+\par
+Disaster recovery\par
+\par
+Ingress cannot do this.\par
+\par
+\f4 5\u-497?\f2\u8419? Decision table (VERY IMPORTANT)\par
+Requirement\tab Use\par
+Browser \f5\u8594? Web UI\tab Ingress\par
+Browser \u8594? APIs\tab Ingress or API Gateway\par
+Auth / Rate limiting\tab API Gateway\par
+Internal microservices\tab Service Mesh\par
+WebSockets\tab Specialized Ingress / Envoy\par
+TCP traffic\tab L4 Load Balancer\par
+Multi-region\tab DNS / Global LB\par
+Zero-trust\tab Service Mesh\par
+\f4 6\u-497?\f2\u8419? How this fits your Angular + React CRM\par
+Recommended stack\par
+Internet\par
+   \f5\u8595?\par
+Cloud Load Balancer (ALB)\par
+   \u8595?\par
+Ingress (NGINX)\par
+   \u8595?\par
+Angular CRM Shell\par
+   \u8595?\par
+React MFEs (paths)\par
+   \u8595?\par
+API Gateway\par
+   \u8595?\par
+Backend Services\par
+   \u8595?\par
+Database\par
+\par
+\par
+Why:\par
+\par
+Ingress routes UI cleanly\par
+\par
+API Gateway protects data\par
+\par
+Backend owns DB\par
+\par
+Frontend stays dumb\par
+\par
+\f4 7\u-497?\f2\u8419? Common mistakes (costly ones)\par
+\par
+\u10060? Using Ingress as API Gateway\par
+\u10060? Doing auth logic in Ingress\par
+\u10060? Exposing internal services via Ingress\par
+\u10060? One Ingress for everything without rules separation\par
+\par
+\f4 8\u-497?\f2\u8419? Simplest mental model (remember this)\par
+\par
+Ingress is for traffic routing, not traffic intelligence.\par
+\par
+When intelligence is needed:\par
+\par
+Auth \f5\u8594? API Gateway\par
+\par
+Security \u8594? Service Mesh\par
+\par
+Performance \u8594? L4 LB\par
+\par
+\f4 9\u-497?\f2\u8419? One-line summary\par
+\par
+Ingress is the front door; API Gateway is the security guard; Service Mesh is the internal police system.\par
+\par
+If you want next, I can:\par
+\par
+Design Ingress + API Gateway YAML\par
+\par
+Show real AWS ALB vs NGINX Ingress comparison\par
+\par
+Explain how Ingress handles MFEs\par
+\par
+Walk through a request end-to-end\par
+\par
+Tell me which one to drill into next \f3\u-10179?\u-8921?\f0\lang9\par
+}
+ 

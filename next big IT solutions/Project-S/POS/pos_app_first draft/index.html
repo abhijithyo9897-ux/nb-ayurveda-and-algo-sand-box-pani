@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>POS Billing - Improved UI</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+  <style>
+    :root{
+      --left-w: 18%;
+      --center-w: 54%;
+      --right-w: 28%;
+      --bg: #0f1724;
+      --panel-bg:#f7fbff;
+      --accent: #2b9cff;
+      --accent2:#ff8a34;
+      --green:#27d07a;
+      --muted:#9aa4b2;
+    }
+    html,body{height:100%; margin:0; font-family: "Segoe UI", Roboto, Arial; background: linear-gradient(135deg,#0b1220 0%, #121826 100%); color:#0b1220;}
+    header{background: #8dbdfd; padding:14px 18px; font-weight:700; color:#03203b; border-bottom-left-radius:10px; border-bottom-right-radius:10px; box-shadow:0 8px 30px rgba(3,32,59,0.12)}
+    .wrap{display:flex; gap:12px; padding:16px; height:calc(100vh - 64px); box-sizing:border-box;}
+
+    .panel{background:var(--panel-bg); border-radius:12px; padding:12px; box-shadow:0 8px 30px rgba(2,6,23,0.16); overflow:auto;}
+    .left{width:var(--left-w); display:flex; flex-direction:column; gap:10px;}
+    .center{width:var(--center-w); display:flex; flex-direction:column;}
+    .right{width:var(--right-w); display:flex; flex-direction:column;}
+
+    /* --- Left categories --- */
+    .brand {font-size:22px; font-weight:800; color:#083b66; margin-bottom:6px; text-align:left;}
+    .categories {display:flex; flex-direction:column; gap:8px; margin-top:8px;}
+    .category {padding:10px 12px; border-radius:10px; background:#b8f0c8; color:#083b66; cursor:pointer; font-weight:700; box-shadow: inset 0 -3px 0 rgba(0,0,0,0.03);}
+    .category.active {background: #66e18e; color:#063012; transform:translateY(-1px); box-shadow: 0 6px 18px rgba(6,56,12,0.08);}
+
+    /* --- Center search & items --- */
+    .searchRow{display:flex; gap:8px; align-items:center; margin-bottom:10px;}
+    .searchRow input{flex:1; padding:10px 12px; border-radius:10px; border:1px solid #dde7f2; font-size:15px;}
+    .searchRow button{padding:10px 12px; border-radius:10px; border:none; font-weight:700; cursor:pointer;}
+    .searchBtn{background:var(--accent); color:white;}
+    .resetBtn{background:#68707a; color:white;}
+
+    .itemsGrid{display:grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap:12px;}
+    .itemCard{background:linear-gradient(180deg,#fff 0%, #f3f8ff 100%); border-radius:12px; padding:8px; text-align:center; cursor:pointer; border:1px solid #e6eef9; transition: transform .08s ease; box-shadow:0 8px 24px rgba(3,32,59,0.06);}
+    .itemCard:hover{transform:translateY(-4px);}
+    .itemCard img{width:100%; height:92px; object-fit:cover; border-radius:8px; border:1px solid #eef6ff;}
+    .itemTitle{font-weight:800; font-size:13px; margin-top:8px; color:#073a66;}
+    .itemPrice{margin-top:6px; font-weight:800; color:#0f4fa8;}
+
+    /* price badge variant */
+    .priceBadge{display:inline-block; margin-top:6px; padding:6px 8px; border-radius:8px; background:#e9f5ff; color:#0b4f8a; font-weight:800;}
+
+    /* bottom row under items (table/hold/held/KOT/quantity) */
+    .centerFooter{display:flex; gap:8px; align-items:center; margin-top:10px;}
+    .centerFooter input[type="text"]{padding:8px 10px; border-radius:8px; border:1px solid #e2e8f0;}
+    .smallBtn{background:#ffd54a; border:none; padding:8px 12px; border-radius:8px; font-weight:700; cursor:pointer;}
+    .muted{color:var(--muted); font-size:13px;}
+
+    /* --- Right: bill & controls --- */
+    .rightTop { background:#fff; border-radius:10px; padding:8px; margin-bottom:8px; box-shadow:0 6px 18px rgba(3,32,59,0.05);}
+    .cartMini { font-weight:700; margin-bottom:6px; color:#083b66; }
+    .cartList{max-height:150px; overflow:auto;}
+    .cartRow{display:flex; align-items:center; justify-content:space-between; padding:6px 8px; border-radius:8px; background:#fbfdff; margin-bottom:6px;}
+    .cartRow .desc {flex:1; font-weight:700; color:#082c4a;}
+    .cartRow .meta {width:120px; text-align:right; color:#0b4f8a; font-weight:700;}
+    .removeBtn{background:#ff5252; color:#fff; border:none; padding:6px 8px; border-radius:6px; cursor:pointer; margin-left:8px;}
+
+    .totals {margin-top:8px; display:flex; flex-direction:column; gap:6px;}
+    .totals .row {display:flex; justify-content:space-between; align-items:center; padding:6px; background:#fff; border-radius:8px; border:1px solid #eef6ff;}
+    .totals strong {font-size:18px; color:#0b3a66;}
+
+    .typeBtns{display:flex; gap:8px; margin-top:8px;}
+    .typeBtn{flex:1; padding:10px; border-radius:8px; font-weight:800; cursor:pointer; border:none;}
+    .typeBtn.active{box-shadow:0 6px 18px rgba(0,0,0,0.06); transform:translateY(-2px);}
+
+    .keypad{display:grid; grid-template-columns: repeat(3, 1fr); gap:8px; margin-top:12px;}
+    .key{padding:14px; border-radius:10px; font-weight:800; font-size:18px; cursor:pointer; border:none; background:#54a0ff; color:white;}
+    .key.gray{background:#8aa1b2;}
+    .key.green{background:#27d07a;}
+    .key.orange{background:#ff8a34;}
+    .key.big{grid-column:3 / 4; background:#31b3ff;}
+    .key.zero {grid-column:1 / 3;}
+
+    .checkoutBtn{margin-top:10px; padding:12px; border-radius:10px; background:var(--accent2); color:white; font-weight:900; border:none; cursor:pointer;}
+
+    /* Held bills modal */
+    .modal { position:fixed; right:20px; top:80px; width:320px; max-height:60vh; background:#fff; box-shadow:0 10px 40px rgba(2,6,23,0.35); border-radius:12px; padding:12px; display:none; overflow:auto; z-index:999; }
+    .modal .hb { padding:8px; border-radius:8px; display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; background:#f6fbf6; }
+    .modal button{border:none; padding:6px 8px; border-radius:8px; cursor:pointer;}
+  </style>
+</head>
+<body>
+  <header>System-Navigator POS — Kandy Food style</header>
+
+  <div class="wrap">
+    <!-- LEFT: categories -->
+    <div class="panel left">
+      <div class="brand">System-Navigator</div>
+      <div class="muted">Table / Name</div>
+      <input type="text" id="tableName" placeholder="table / name" style="padding:10px;border-radius:8px;border:1px solid #e6eef9;margin-bottom:8px;" />
+      <div class="categories" id="categoriesList"></div>
+      <div style="margin-top:8px;display:flex;gap:8px;">
+        <button id="heldBillsBtn" class="smallBtn">Held Bills</button>
+        <button id="refreshBtn" class="smallBtn" style="background:#b8e0ff">Refresh</button>
+      </div>
+    </div>
+
+    <!-- CENTER: search + items -->
+    <div class="panel center">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <div style="font-weight:800;color:#083b66;font-size:18px">Items</div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <input id="searchInput" placeholder="code or name..." style="padding:8px;border-radius:8px;border:1px solid #e6eef9;" />
+          <button id="searchBtn" class="searchBtn">Search</button>
+          <button id="resetBtn" class="resetBtn">Reset</button>
+        </div>
+      </div>
+
+      <div id="itemsGrid" class="itemsGrid"></div>
+
+      <div class="centerFooter">
+        <input id="quantityInput" type="number" step="1" min="1" placeholder="Quantity default 1" style="width:160px" />
+        <button id="addQuantityBtn" class="smallBtn">Apply Quantity</button>
+
+        <div style="flex:1"></div>
+
+        <button id="holdBtn" class="smallBtn" style="background:#ffcf7f">Hold Bill</button>
+        <button id="heldsBtn" class="smallBtn" style="background:#cfe8ff">Held Bills</button>
+      </div>
+    </div>
+
+    <!-- RIGHT: bill, totals, keypad -->
+    <div class="panel right">
+      <div class="rightTop">
+        <div class="cartMini">Cart</div>
+        <div class="cartList" id="cartList"></div>
+      </div>
+
+      <div class="totals">
+        <div class="row"><div>Subtotal</div><div id="subtotal">0.00</div></div>
+        <div class="row"><div>Cash</div><div><input id="cashInput" type="number" placeholder="0.00" style="width:120px;padding:6px;border-radius:8px;border:1px solid #e6eef9" /></div></div>
+        <div class="row"><div>Balance</div><div id="balance">0.00</div></div>
+      </div>
+
+      <div style="margin-top:8px;">
+        <select id="orderType" style="width:100%; padding:10px;border-radius:8px;border:1px solid #e6eef9;">
+          <option>Takeaway</option>
+          <option>Dine-in</option>
+          <option>Delivery</option>
+        </select>
+        <div class="typeBtns" style="margin-top:10px;">
+          <button class="typeBtn" data-type="Dine-in" id="btnDine" style="background:#ffb86b">Dine-In</button>
+          <button class="typeBtn" data-type="Delivery" id="btnDelivery" style="background:#d7dfea">Delivery</button>
+          <button class="typeBtn active" data-type="Takeaway" id="btnTake" style="background:#ea7d3f;color:white">Takeaway</button>
+        </div>
+      </div>
+
+      <!-- keypad -->
+      <div class="keypad" id="keypad">
+        <button class="key">1</button>
+        <button class="key">2</button>
+        <button class="key">3</button>
+
+        <button class="key">4</button>
+        <button class="key">5</button>
+        <button class="key">6</button>
+
+        <button class="key">7</button>
+        <button class="key">8</button>
+        <button class="key">9</button>
+
+        <button class="key gray">.</button>
+        <button class="key zero">0</button>
+        <button class="key orange" id="delKey">⌫</button>
+
+        <button class="key green" id="enterKey">Enter</button>
+        <button class="key gray" id="holdKey">Hold</button>
+        <button class="key" id="kotKey" style="background:#2dd4bf">KOT</button>
+      </div>
+
+      <button class="checkoutBtn" id="checkoutBtn">Checkout & Print</button>
+    </div>
+  </div>
+
+  <!-- Held bills modal -->
+  <div class="modal" id="heldModal">
+    <h3>Held Bills</h3>
+    <div id="heldList"></div>
+  </div>
+
+<script>
+$(function(){
+  const apiCats = 'api/get_categories.php';
+  const apiItems = 'api/get_items.php';
+  const apiSaveOrder = 'api/save_order.php';
+  const apiHold = 'api/hold_bill.php';
+  const apiGetHeld = 'api/get_held_bills.php';
+  const apiResume = 'api/resume_held_bill.php';
+  const apiDeleteHeld = 'api/delete_held_bill.php';
+
+  let activeCategory = null;
+  let cart = []; // {id, name, price, qty}
+  let focusedField = null;
+
+  // --- helpers
+  function esc(s){ if(s===null || s===undefined) return ''; return String(s).replace(/[&<>"']/g, function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]; }); }
+
+  function loadCategories(){
+    $.getJSON(apiCats, function(res){
+      if(!res.success) return alert('Failed categories');
+      const $c = $('#categoriesList').empty();
+      $c.append('<div class="category active" data-cat="">All</div>');
+      res.categories.forEach(cat => {
+        $c.append(`<div class="category" data-cat="${esc(cat)}">${esc(cat)}</div>`);
+      });
+    });
+  }
+
+  function loadItems(category=null, search=null){
+    const params = {};
+    if(category) params.category = category;
+    if(search) params.search = search;
+    $.getJSON(apiItems, params, function(res){
+      if(!res.success) return alert('Failed items');
+      renderItems(res.items);
+    });
+  }
+
+  function renderItems(items){
+    const $g = $('#itemsGrid').empty();
+    if(items.length === 0) {
+      $g.append('<div style="grid-column:1/-1;color:#667788;padding:16px">No items</div>');
+      return;
+    }
+    items.forEach(it => {
+      const img = it.image_path ? it.image_path : 'https://via.placeholder.com/300x200?text=No+Image';
+      const card = $(`
+        <div class="itemCard" data-id="${it.id}" data-name="${esc(it.name)}" data-price="${it.price}">
+          <img src="${img}" alt="${esc(it.name)}" />
+          <div class="itemTitle">${esc(it.name)}</div>
+          <div class="priceBadge">Rs ${parseFloat(it.price).toFixed(2)}</div>
+        </div>
+      `);
+      card.on('click', function(){
+        let qty = parseInt($('#quantityInput').val()) || 1;
+        addToCart({id:it.id, name:it.name, price:parseFloat(it.price)}, qty);
+      });
+      $g.append(card);
+    });
+  }
+
+  function addToCart(item, qty=1){
+    const ex = cart.find(c => c.id == item.id);
+    if(ex) ex.qty += qty;
+    else cart.push({id:item.id, name:item.name, price:parseFloat(item.price), qty:qty});
+    renderCart();
+  }
+
+  function renderCart(){
+    // cartList (small cart)
+    const $list = $('#cartList').empty();
+    if(cart.length===0){ $list.append('<div class="muted">Cart is empty</div>'); }
+    cart.forEach((c, idx) => {
+      const row = $(`
+        <div class="cartRow">
+          <div class="desc">${esc(c.name)} <div class="small" style="font-weight:600;color:#666;font-size:12px">Rs ${c.price.toFixed(2)}</div></div>
+          <div style="display:flex;align-items:center;">
+            <input type="number" value="${c.qty}" min="1" data-idx="${idx}" style="width:70px;padding:6px;border-radius:8px;border:1px solid #e6eef9" />
+            <button class="removeBtn" data-idx="${idx}">X</button>
+          </div>
+        </div>
+      `);
+      row.find('input').on('change', function(){
+        const i = $(this).data('idx'); cart[i].qty = parseInt($(this).val()) || 1; renderCart();
+      });
+      row.find('.removeBtn').on('click', function(){
+        const i = $(this).data('idx'); cart.splice(i,1); renderCart();
+      });
+      $list.append(row);
+    });
+
+    // totals
+    const subtotal = cart.reduce((s,i)=> s + (i.price * i.qty), 0);
+    $('#subtotal').text(subtotal.toFixed(2));
+    const cash = parseFloat($('#cashInput').val()) || 0;
+    const balance = cash - subtotal;
+    $('#balance').text(balance.toFixed(2));
+  }
+
+  // --- categories click
+  $(document).on('click', '.category', function(){
+    $('.category').removeClass('active');
+    $(this).addClass('active');
+    activeCategory = $(this).data('cat') || null;
+    $('#searchInput').val('');
+    loadItems(activeCategory);
+  });
+
+  // --- search
+  $('#searchBtn').on('click', function(){ const t = $('#searchInput').val().trim(); loadItems(null, t || null); $('.category').removeClass('active'); });
+  $('#resetBtn').on('click', function(){ $('#searchInput').val(''); loadItems(); $('.category[data-cat=""]').addClass('active'); });
+
+  // --- numeric keypad behavior
+  // default target for keypad will be cash input; if user focuses quantity input or a cart qty, keypad updates that
+  function appendToFocusedChar(ch){
+    if(document.activeElement && (document.activeElement.tagName === 'INPUT' || document.activeElement.tagName === 'TEXTAREA')) {
+      const el = document.activeElement;
+      const start = el.selectionStart || el.value.length;
+      const val = el.value || '';
+      el.value = val.slice(0, start) + ch + val.slice(start);
+      $(el).trigger('input');
+    } else {
+      // default: focus cash input
+      const el = document.getElementById('cashInput');
+      el.focus();
+      el.value = (el.value || '') + ch;
+      $(el).trigger('input');
+    }
+  }
+
+  $('#keypad .key').not('#delKey,#enterKey,#holdKey,#kotKey').on('click', function(){
+    appendToFocusedChar($(this).text());
+  });
+
+  $('#delKey').on('click', function(){
+    if(document.activeElement && (document.activeElement.tagName === 'INPUT' || document.activeElement.tagName === 'TEXTAREA')) {
+      const el = document.activeElement;
+      el.value = el.value.slice(0, -1);
+      $(el).trigger('input');
+    } else {
+      const el = document.getElementById('cashInput'); el.value = (el.value || '').slice(0,-1); $(el).trigger('input');
+    }
+  });
+
+  $('#enterKey').on('click', function(){
+    // apply quantity from quantityInput to last-added item if any (or just blur)
+    const q = parseInt($('#quantityInput').val()) || 1;
+    $('#quantityInput').val(q);
+    // if items selected, nothing to do because item click uses quantity
+  });
+
+  $('#holdKey').on('click', function(){
+    holdCurrentBill();
+  });
+
+  $('#kotKey').on('click', function(){
+    printKOT();
+  });
+
+  // apply quantity button
+  $('#addQuantityBtn').on('click', function(){
+    const q = parseInt($('#quantityInput').val()) || 1;
+    // apply quantity to last added item in cart if exists
+    if(cart.length>0){
+      cart[cart.length-1].qty = q;
+      renderCart();
+    } else {
+      alert('No item in cart to apply quantity to.');
+    }
+  });
+
+  // hold bill
+  function holdCurrentBill(){
+    if(cart.length === 0) { alert('Cart empty'); return; }
+    const name = $('#tableName').val().trim() || null;
+    const total = cart.reduce((s,i)=> s + i.price*i.qty, 0);
+    $.ajax({
+      url: apiHold,
+      method: 'POST',
+      contentType: 'application/json',
+      data: JSON.stringify({ name: name, bill: cart, total: total }),
+      success: function(res){
+        if(res.success){ alert('Held successfully'); cart = []; renderCart(); loadHeldBills(); }
+        else alert('Hold failed');
+      }
+    });
+  }
+
+  $('#holdBtn, #heldsBtn, #heldBillsBtn').on('click', function(){ loadHeldBills(); $('#heldModal').show(); });
+
+  function loadHeldBills(){
+    $.getJSON(apiGetHeld, function(res){
+      if(!res.success) return alert('Failed to load held bills');
+      const $list = $('#heldList').empty();
+      res.held.forEach(h => {
+        const el = $(`
+          <div class="hb">
+            <div style="flex:1">
+              <div style="font-weight:800">${esc(h.name || ('Held #' + h.id))}</div>
+              <div style="font-size:12px;color:#666">Rs ${parseFloat(h.total).toFixed(2)} • ${h.created_at}</div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:6px">
+              <button class="resumeBtn" data-id="${h.id}" style="background:#66dd99">Resume</button>
+              <button class="delHeldBtn" data-id="${h.id}" style="background:#ff6666">Delete</button>
+            </div>
+          </div>
+        `);
+        $list.append(el);
+      });
+    });
+  }
+
+  // resume held
+  $(document).on('click', '.resumeBtn', function(){
+    const id = $(this).data('id');
+    $.getJSON(apiResume + '?id=' + id, function(res){
+      if(!res.success) return alert('Failed');
+      const data = JSON.parse(res.held.data);
+      cart = data;
+      renderCart();
+      // optionally delete held bill automatically (not deleting here)
+      $('#heldModal').hide();
+    });
+  });
+
+  // delete held
+  $(document).on('click', '.delHeldBtn', function(){
+    const id = $(this).data('id');
+    if(!confirm('Delete held bill?')) return;
+    $.ajax({
+      url: apiDeleteHeld, method: 'POST', contentType: 'application/json', data: JSON.stringify({ id: id }),
+      success: function(res){
+        if(res.success) loadHeldBills();
+        else alert('Failed delete');
+      }
+    });
+  });
+
+  // print KOT (kitchen order ticket) — open small window
+  function printKOT(){
+    if(cart.length === 0) return alert('Cart empty');
+    const t = $('#tableName').val() || '';
+    let html = `<html><head><title>KOT</title><style>body{font-family:Arial;padding:10px}table{width:100%;border-collapse:collapse}td{padding:6px;border-bottom:1px dashed #ccc}</style></head><body>`;
+    html += `<h3 style="text-align:center">KOT</h3><div>Table: ${esc(t)}</div><table><thead><tr><th>Item</th><th>Qty</th></tr></thead><tbody>`;
+    cart.forEach(c => html += `<tr><td>${esc(c.name)}</td><td style="text-align:right">${c.qty}</td></tr>`);
+    html += `</tbody></table><p style="text-align:center;margin-top:14px">-- Kitchen Copy --</p></body></html>`;
+    const w = window.open('','_blank','width=360,height=640');
+    w.document.open(); w.document.write(html); w.document.close();
+    setTimeout(()=>{ w.print(); w.close(); }, 500);
+  }
+
+  // checkout & print receipt (saves order)
+  $('#checkoutBtn').on('click', function(){
+    if(cart.length === 0) return alert('Cart empty');
+    const subtotal = cart.reduce((s,i)=> s + i.price*i.qty, 0);
+    const cash = parseFloat($('#cashInput').val()) || 0;
+    const balance = cash - subtotal;
+    const order = {
+      orderNo: 'ORD' + Date.now(),
+      type: $('#orderType').val(),
+      table: $('#tableName').val().trim() || null,
+      total: subtotal,
+      cash: cash,
+      balance: balance,
+      items: cart
+    };
+    $.ajax({
+      url: apiSaveOrder,
+      method: 'POST',
+      contentType: 'application/json',
+      data: JSON.stringify(order),
+      success: function(res){
+        if(res.success){
+          printReceipt(order, res.order_no);
+          cart = []; renderCart();
+          $('#cashInput').val('');
+        } else {
+          alert('Failed save order');
+        }
+      }
+    });
+  });
+
+  function printReceipt(order, order_no){
+    const date = new Date().toLocaleString();
+    let html = `<html><head><title>Receipt</title><style>body{font-family:Arial;padding:10px}h2{text-align:center;margin:0}table{width:100%;border-collapse:collapse}td,th{padding:6px;border-bottom:1px dashed #ccc}</style></head><body>`;
+    html += `<h2>Kandy Food</h2><div>Order: ${esc(order_no || order.orderNo)}</div><div>Date: ${esc(date)}</div><hr/>`;
+    html += `<table><thead><tr><th>Item</th><th style="text-align:center">Qty</th><th style="text-align:right">Price</th><th style="text-align:right">Line</th></tr></thead><tbody>`;
+    order.items.forEach(it => {
+      const line = (it.price * it.qty).toFixed(2);
+      html += `<tr><td>${esc(it.name)}</td><td style="text-align:center">${it.qty}</td><td style="text-align:right">Rs ${parseFloat(it.price).toFixed(2)}</td><td style="text-align:right">Rs ${line}</td></tr>`;
+    });
+    html += `</tbody></table><hr/>`;
+    html += `<div style="display:flex;justify-content:space-between"><div>Total</div><div>Rs ${parseFloat(order.total).toFixed(2)}</div></div>`;
+    html += `<div style="display:flex;justify-content:space-between"><div>Cash</div><div>Rs ${parseFloat(order.cash).toFixed(2)}</div></div>`;
+    html += `<div style="display:flex;justify-content:space-between"><div>Balance</div><div>Rs ${parseFloat(order.balance).toFixed(2)}</div></div>`;
+    html += `<p style="text-align:center;margin-top:14px">THANK YOU - COME AGAIN</p></body></html>`;
+
+    const w = window.open('','_blank','width=420,height=800');
+    w.document.open(); w.document.write(html); w.document.close();
+    setTimeout(()=>{ w.print(); w.close(); }, 700);
+  }
+
+  // refresh categories & items
+  $('#refreshBtn').on('click', function(){ loadCategories(); loadItems(); });
+
+  // cash input change: update balance
+  $('#cashInput').on('input', function(){ renderCart(); });
+
+  // initial load
+  loadCategories();
+  loadItems();
+
+  // hide modal when clicking outside
+  $(document).on('click', function(e){
+    if(!$(e.target).closest('#heldModal, #heldBillsBtn, #heldsBtn').length){
+      $('#heldModal').hide();
+    }
+  });
+});
+</script>
+
+</body>
+</html>

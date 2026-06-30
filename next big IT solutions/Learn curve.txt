@@ -1,0 +1,21 @@
+AWS-1.aws cloud practotioner application,Coursera,w3school,kode cloud
+Terraform
+CLoud computing
+Devops
+Kubernetes
+Docker
+Github Action
+Monitor-CLoud watch,Prometheus,Graffana
+
+Linux command line
+
+
+N8N
+
+
+AI
+Robotics
+LLM
+Automation
+Microprocessor-C G-Its Board
+Thtr Setup

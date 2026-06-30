@@ -1,0 +1,31 @@
+Phase 1
+Group-1
+New Employee Registration
+Attendance Marking
+Deduction Page
+Salary Page
+
+Group-2
+Attendance status
+Customer Database
+Employee HR Database
+Work Orders/Jobs
+
+MOST USED
+
+PRINT OPTIONS
+
+Time Line/Status page
+
+Page
+Landing page
+Login Page
+Main Menu
+Dashboard
+Id Dashboard
+
+notification area
+Wall stock
+Excel  Import
+
+Menu/Product Catalog

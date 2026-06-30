@@ -1,0 +1,30 @@
+Employee registration-in this section -first i want to exchange the places of employee id
+with tier space, and employee id is autogenerating ,the age block is blackened clear this for entry.
+
+in tier there is A,B,C,D,E...-each will have certain rule for salary calaculations-each tier specific.
+and in the opted place i want a salary box for the specific employee salary.
+
+make a tier specified page with the same design pattern used in all over project and a space where we can make 
+formula for specific tier section-how the salry will be calculated.tier will be divided as is the employee
+just have a monthly salary irrespective of attendance,2.is the salary calculated as present days and claculating monthly salary.
+3.is the employee salary + overtime as if his check in hrs is more than working hours his overtime will be calculated as per.
+4.is the employee has salary and allowances or pf ,esi like benefits adding,5.is the employee give a product in desired time as per the pieces he create of the specific -as per the count his pay is made(as by single piece price)
+6.is the employee under probation or internship or contract for a specific job maybe in desired time for payments will be given like hourly,day,or project wise .
+and in overall is there any other calculation integrating with any of he tier as per new tier specification creations could be possible.
+Tier A – Default Salary
+Tier B – 7th of the month Salary  
+Tier C – 7th and 22nd – Salary +Advance
+Tier D – 7th and 22nd – Salary + Advance + Over time
+Tier E – Daily or Weekly
+
+
+
+i want a page for print option named where we can create sheets and indexes for specific jobs data collected in a excel format and auto entrying everything 
+in the desired spaces by reading the excel sheet data.-as per auto attndance can be done as exporting todays attendance sheet it auto enters the entries.
+like these option in the page.
+
+iwant the hrsync button and its pages listing board will only open as i click the hr sync icon,so every page can have all over page sizing corrct and clean in our exsisting same design-adjusting every pages .
+and i wnat the open tab as a glass finish bar like a mac right click background matching the gradient with our design and palletes.
+--making sure every constraint ever discussed is kept in mind we want to keep the project as iti is ,just the change mentioned other keeping everything same design ,palletes and everything makesure.
+
+ 

@@ -1,0 +1,6 @@
+✅ Summary of all important links for your local setup:
+Page	Localhost Link	Purpose
+Admin Page	http://localhost/pos_app/admin.html	Add new stock items (category, name, price, image, etc.)
+Billing Page	http://localhost/pos_app/index.html	Main POS billing interface (categories, items, checkout, etc.)
+Uploads Folder	C:\xampp\htdocs\pos_app\uploads	Where your images get saved
+phpMyAdmin	http://localhost/phpmyadmin	Manage your MySQL database (view your stock table, etc.)

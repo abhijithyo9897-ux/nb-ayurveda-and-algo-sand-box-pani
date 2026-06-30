@@ -1,0 +1,32 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://db.iqtgrhduomvzwzzqxiwz.supabase.co:5432/postgres
+    username: postgres
+    password: '@Busydays@123'
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: true
+    properties:
+      hibernate:
+        default_schema: SDS_PRCORE
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+  web:
+    cors:
+      mappings:
+        "/**":
+          allowed-origins: "http://localhost:4200"
+          allowed-methods: "GET,POST,PUT,DELETE,OPTIONS"
+          allowed-headers: "*"
+          allow-credentials: true
+#  sql:
+#    init:
+#      mode: always
+#      schema-locations: classpath:eschma.sql
+
+server:
+  port: 8080
+
+ 

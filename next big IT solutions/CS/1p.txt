@@ -1,0 +1,31 @@
+now everything needed is setup , now i want you to be a  pro backend developer with api integration professional.
+now with every components in page of application and make the desired api functoning complteley and db functionininoning properly with api and ui.
+complete this to a working application as a i can use every block in the the web page.and be saved to db.
+
+if anything more needed let me know-there from the folder attched of 
+backend -2 will give you a slight idea give me complete and proper fucntioning app in all ways and with all proper integration.not changing any thing else . 
+i will change the backend completely in to repo as it is poly repo we are doing .
+
+
+i have the project we are working on it has ui in angula r 20,taiwind ccss daisy ui and and backend 
+java 25 
+maven 3.9.12
+springboot 4
+hibernate 
+jdbctemplate
+postgres
+microservice architecture
+JWT Authentication/Authorization
+LDAP
+JNDI
+activeMQ/Kafka
+ and supabase is using.- iwant to undeerstand line by line my project and i want to know what is missing for proper 
+orientation,integration and working each components and each pages and it is saved through correct api and stored in db,and have 
+access, just take a user for primary id a or user and he is adding more employees and their details and it is saved in specific location
+and as per daily there attandance will be marked and as per default tier selection use this for normal calculation,we could do more tier spec later once everything else is fixed and connected to work properly
+and as per his attendance is palced in and as per salary will be calculated.and shown in the salary list monthly.
+we just connect all this right now with everything mentioned then we will add more feauters and functionality to it latr in another batch making. now i want to step by step cover evrything
+ and execute each step to complete this project ,let me know step by step how to do this. batch by batch wise ,
+
+
+i just need the login page is not in ui other wise everything is there as per now let me know exact what prompt dhould i give for looking essiting project and not changing anythign as per instruction adding new things and updating but keeping the way we are dealing the project with correct version and tyoe of coding and dependency and fow of work and operations in app proper.
